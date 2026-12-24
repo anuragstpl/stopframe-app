@@ -295,13 +295,7 @@ async function capture(): Promise<void> {
     flash.classList.remove("on");
     void flash.offsetWidth;
     flash.classList.add("on");
-    const thumb = shrink(full, 200);
-    const [fullJpg, thumbJpg] = await Promise.all([toJpeg(full, 0.9), toJpeg(thumb, 0.78)]);
-    const id = newId();
-    local.set(id, URL.createObjectURL(new Blob([thumbJpg as BlobPart], { type: "image/jpeg" })));
-    local.set("full:" + id, URL.createObjectURL(new Blob([fullJpg as BlobPart], { type: "image/jpeg" })));
-    film = await callRaw<Film>("add_frame", fullJpg, { "x-film": film.id, "x-frame": id, "x-kind": "full", "x-after": "" });
-    await callRaw<Film>("add_frame", thumbJpg, { "x-film": film.id, "x-frame": id, "x-kind": "thumb" });
+    await addCanvasFrame(full);
     if (film.frames.length === 1 && prefs.steady) await camera.lock();
     if (film.frames.length % 24 === 0) noteGoodMoment();
     renderCapture();
@@ -311,6 +305,18 @@ async function capture(): Promise<void> {
     busy = false;
     $<HTMLButtonElement>("shutter").disabled = false;
   }
+}
+
+/** Saves a picture as the next frame (full size and a thumbnail). */
+async function addCanvasFrame(full: HTMLCanvasElement): Promise<void> {
+  if (!film) return;
+  const thumb = shrink(full, 200);
+  const [fullJpg, thumbJpg] = await Promise.all([toJpeg(full, 0.9), toJpeg(thumb, 0.78)]);
+  const id = newId();
+  local.set(id, URL.createObjectURL(new Blob([thumbJpg as BlobPart], { type: "image/jpeg" })));
+  local.set("full:" + id, URL.createObjectURL(new Blob([fullJpg as BlobPart], { type: "image/jpeg" })));
+  film = await callRaw<Film>("add_frame", fullJpg, { "x-film": film.id, "x-frame": id, "x-kind": "full", "x-after": "" });
+  await callRaw<Film>("add_frame", thumbJpg, { "x-film": film.id, "x-frame": id, "x-kind": "thumb" });
 }
 
 async function undo(): Promise<void> {
@@ -710,6 +716,39 @@ async function start(): Promise<void> {
         return $("sheet").innerText;
       },
       mp4: mp4Supported,
+      /** Store screenshots: shows a still picture where the live camera would be (the emulator's camera is a test pattern). */
+      fakeLive: (url: string) => {
+        const video = $("video");
+        let img = document.getElementById("fake-live") as HTMLImageElement | null;
+        if (!img) {
+          img = document.createElement("img");
+          img.id = "fake-live";
+          img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
+          video.after(img);
+        }
+        img.src = url;
+        video.style.visibility = "hidden";
+        return "ok";
+      },
+      /** Adds a picture from a URL as the next frame (cropped to the film's shape), for store screenshots. */
+      importFrame: async (url: string) => {
+        if (!film) return "no film";
+        const img = await createImageBitmap(await (await fetch(url)).blob());
+        const ratio = ASPECT[film.aspect];
+        let w = img.width;
+        let h = Math.round(w / ratio);
+        if (h > img.height) {
+          h = img.height;
+          w = Math.round(h * ratio);
+        }
+        const c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = Math.round(1080 / ratio);
+        c.getContext("2d")!.drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, c.width, c.height);
+        await addCanvasFrame(c);
+        renderCapture();
+        return film.frames.length;
+      },
     };
   }
 }
