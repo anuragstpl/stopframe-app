@@ -9,7 +9,8 @@ pip install -q cairocffi numpy pillow >/dev/null 2>&1
 python3 "$HERE/clay_frames.py" "$HERE/clay/snail" 12 snail && python3 "$HERE/clay_frames.py" "$HERE/clay/bloom" 8 bloom
 store_setup
 W='const w=ms=>new Promise(r=>setTimeout(r,ms));'
-CACHE=$(adb shell run-as "$PKG" sh -c 'mkdir -p cache/store && cd cache/store && pwd' | tr -d '\r')
+adb shell run-as "$PKG" mkdir -p cache/store
+CACHE="/data/user/0/$PKG/cache/store"
 echo "frames go to $CACHE"
 for scene in snail bloom; do
   for f in "$HERE"/clay/$scene/*.jpg; do
