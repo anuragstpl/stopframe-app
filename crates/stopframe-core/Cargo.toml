@@ -1,0 +1,13 @@
+[package]
+name = "stopframe-core"
+version = "1.0.0"
+edition = "2021"
+description = "Stopframe core: films and their frames, and GIF / frame-archive export"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+gif = "0.13"
+zip = { version = "2", default-features = false, features = ["deflate"] }
