@@ -1,0 +1,45 @@
+TITLE
+Stopframe: Stop Motion Maker
+
+SHORT DESCRIPTION
+Make stop motion animations: onion skin, steady exposure, free MP4, no watermark
+
+FULL DESCRIPTION
+Stopframe is a stop motion animation maker for your phone. Take a photo, move your clay, LEGO, toys or paper cut-outs a tiny bit, and take another; play it back and it moves. Onion skin shows your last frame faintly over the camera so every move lines up, and the camera's exposure and focus stay locked after the first frame, so your film doesn't flicker. Export an MP4 video with music, a looping GIF or the frames themselves. Every feature is free: no subscription, no account and no watermark on anything you make. One small banner keeps it that way.
+
+A CAMERA MADE FOR STOP MOTION
+• Onion skin: the last frame shown over the live camera, with adjustable strength
+• Steady exposure and focus after the first frame, so the light doesn't flicker
+• Grid lines, and a self-timer so your hand is out of the shot
+• Undo the last frame, and preview your film any time while you shoot
+
+EDIT FRAME BY FRAME
+• Timeline of every frame: move frames earlier or later, or delete them
+• Hold a frame for longer (up to 6×) for pauses and dramatic moments
+• 6 to 24 frames per second
+• Portrait 9:16, 4:5 for feeds, or square
+
+SHARE YOUR FILM
+• MP4 video, with music or sound from your phone if you like
+• Looping GIF
+• ZIP of all the frames for editing elsewhere
+• Saved to your gallery in a Stopframe album, ready to share
+• No watermark, ever
+
+GOOD FOR
+• Claymation, brickfilms and LEGO animation, toy and paper cut-out animation
+• School projects and art classes
+• Product videos and fun social posts
+
+PRIVATE BY DESIGN
+• No account and no sign-up; we run no server
+• Your films stay on your phone unless you share them
+
+A free stop motion studio for clay animation, LEGO films and more.
+
+CATEGORY
+Video Players & Editors
+
+CONTACT
+Website: https://anuragstpl.github.io/stopframe/
+Privacy policy: https://anuragstpl.github.io/stopframe/privacy/
