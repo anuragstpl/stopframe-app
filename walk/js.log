@@ -1,0 +1,15 @@
+"{\"banner\":\"68px\",\"top\":\"62px\",\"mp4\":true}"
+EXCEPTION the web inspector did not answer
+EXCEPTION {"type": "object", "objectId": "{\"injectedScriptId\":3,\"id\":2}", "subtype": "error", "className": "TypeError", "description": "TypeError: null is not an object (evaluating 'f.frames')"}
+""
+"playing false"
+""
+EXCEPTION {"type": "object", "objectId": "{\"injectedScriptId\":7,\"id\":2}", "subtype": "error", "className": "TypeError", "description": "TypeError: undefined is not an object (evaluating 'document.querySelectorAll('[data-fr]')[1].click')"}
+"5ms | "
+[ios] no simulator twin for: adb shell content query --uri content://media/external/video/media --projection _display_name:relative_path:_size:duration:width:height
+[ios] no simulator twin for: adb shell ls /sdcard/Movies/Stopframe/ 2>/dev/null
+EXCEPTION {"type": "object", "objectId": "{\"injectedScriptId\":9,\"id\":2}", "subtype": "error", "className": "TypeError", "description": "TypeError: null is not an object (evaluating 'document.getElementById('done-ok').click')"}
+[ios] no simulator twin for: adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path:_size:mime_type
+[ios] no simulator twin for: adb shell ls /sdcard/Pictures/Stopframe/ 2>/dev/null
+EXCEPTION {"type": "object", "objectId": "{\"injectedScriptId\":10,\"id\":2}", "subtype": "error", "className": "TypeError", "description": "TypeError: null is not an object (evaluating 'document.getElementById('done-ok').click')"}
+""
