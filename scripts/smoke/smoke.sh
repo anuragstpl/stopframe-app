@@ -2,7 +2,7 @@
 # Smoke test on an emulator (with its emulated camera): new film, six frames with onion
 # skin, preview, timeline edits, then MP4, GIF and frame-archive exports.
 PKG=com.anuragstpl.stopframe
-source "$(dirname "$0")/head.sh"
+source "$(dirname "$0")/${SMOKE_HEAD:-head.sh}"
 shot 01-films-empty
 connect
 W='const w=ms=>new Promise(r=>setTimeout(r,ms));'

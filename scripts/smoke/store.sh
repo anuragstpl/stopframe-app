@@ -3,8 +3,8 @@
 # way captured frames are), the camera with onion skin, the timeline, exporting, the films.
 # The emulator's camera shows a test pattern, so the viewfinder shows the next clay frame.
 PKG=com.anuragstpl.stopframe
-source "$(dirname "$0")/head.sh"
-source "$(dirname "$0")/store-head.sh"
+source "$(dirname "$0")/${SMOKE_HEAD:-head.sh}"
+source "$(dirname "$0")/${STORE_HEAD:-store-head.sh}"
 pip install -q cairocffi numpy pillow >/dev/null 2>&1
 python3 "$HERE/clay_frames.py" "$HERE/clay/snail" 12 snail && python3 "$HERE/clay_frames.py" "$HERE/clay/bloom" 8 bloom
 store_setup
